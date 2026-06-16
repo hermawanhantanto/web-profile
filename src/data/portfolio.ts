@@ -174,7 +174,7 @@ export const skills = [
 ]
 
 export const certifications = [
-  'Claude Code for Professional Developers — Mosh Hamedani',
+  'Claude Code for Professional Developers',
   'Google Cloud Certified | Associate Cloud Engineer',
   'Menjadi Google Cloud Engineer',
   'Architecting on AWS (Membangun Arsitektur Cloud di AWS)',
