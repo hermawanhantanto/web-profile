@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #faf9f7;
+    --bg-secondary: #f3f1ed;
+    --text-primary: #1a1a1a;
+    --text-secondary: #5d5d5d;
+    --text-muted: #888888;
+    --accent: #c85a33;
+    --accent-light: #e29376;
+    --accent-dark: #a74725;
+    --surface: #ffffff;
+    --border: #e8e4dc;
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-sand-50 text-ink-900 font-sans antialiased;
+    @apply selection:bg-copper-200 selection:text-copper-900;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-display;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-sand-100;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-sand-400 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-sand-500;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply w-full px-6 sm:px-8 lg:px-16 xl:px-24;
+  }
+
+  .section-inner {
+    @apply max-w-6xl mx-auto;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-copper-700 via-copper-500 to-teal-600;
+  }
+
+  .chip {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium tracking-wide uppercase bg-sand-200 text-ink-700 border border-sand-300;
+  }
+
+  .chip-accent {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium tracking-wide uppercase bg-copper-100 text-copper-800 border border-copper-200;
+  }
+
+  .link-underline {
+    @apply relative inline-block text-ink-900 font-medium transition-colors duration-300 hover:text-copper-700;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-[1.5px] bg-copper-600 transition-all duration-300 ease-out;
+  }
+
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+
+  .typewriter-cursor {
+    @apply inline-block w-[3px] h-[0.9em] bg-copper-500 ml-1 align-middle;
+    animation: cursorBlink 0.9s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes slideDown {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+@keyframes meshMove {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -30px) scale(1.05);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+}
+
+@keyframes photoGlow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: rotate(6deg) scale(0.95);
+  }
+  50% {
+    opacity: 0.9;
+    transform: rotate(6deg) scale(1.02);
+  }
+}
+
+@keyframes borderGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-slide-down {
+  animation: slideDown 1.5s ease-in-out infinite;
+}
+
+.animate-mesh-move {
+  animation: meshMove 20s ease-in-out infinite;
+}
+
+.animate-photo-glow {
+  animation: photoGlow 4s ease-in-out infinite;
+}
+
+.animate-border-gradient {
+  background-size: 200% 200%;
+  animation: borderGradient 3s ease infinite;
+}
+
+.skill-tag {
+  opacity: 0;
+  transform: scale(0.85) translateY(8px);
+  animation: skillPop 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes skillPop {
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .typewriter-cursor {
+    animation: none;
+    opacity: 1;
+  }
+
+  .skill-tag {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
