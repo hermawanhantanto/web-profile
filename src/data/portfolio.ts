@@ -21,7 +21,7 @@ export const experiences = [
     title: 'Backend Developer, Production Support Team',
     company: 'ZettaByte Pte Ltd',
     highlights: [
-      'Solved hundreds of production issues on a large education ERP system used by tens of thousands of users.',
+      'Worked on the support team for a large education platform used by tens of thousands of users for over 8 years. Handled a steady flow of issues and got customers unblocked fast.',
       'Investigated root causes by reproducing and isolating each issue, then unblocking customers with safe data fixes, code fixes, or bulk fixes for other affected records.',
       'Debugged complex cases like race conditions, business logic errors, database errors, and slow APIs under tight time pressure.',
     ],
@@ -174,7 +174,7 @@ export const skills = [
 ]
 
 export const certifications = [
-  'Claude Code for Professional Developers',
+  'Claude Code for Professional Developers — Mosh Hamedani',
   'Google Cloud Certified | Associate Cloud Engineer',
   'Menjadi Google Cloud Engineer',
   'Architecting on AWS (Membangun Arsitektur Cloud di AWS)',
